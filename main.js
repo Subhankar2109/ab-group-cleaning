@@ -8,11 +8,17 @@
     menu.classList.remove('open'); burger.setAttribute('aria-expanded', false);
   }));
 
-  // reveal on scroll
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .12 }) : null;
-  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  // reveal on scroll (with fallbacks so content can never stay hidden)
+  const reveals = [...document.querySelectorAll('.reveal')];
+  const show = el => el.classList.add('in');
+  reveals.filter(el => el.getBoundingClientRect().top < innerHeight).forEach(show);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+    }), { threshold: .12 });
+    reveals.forEach(el => io.observe(el));
+  } else reveals.forEach(show);
+  setTimeout(() => reveals.forEach(show), 2500);
 
   // enquiry -> WhatsApp
   document.getElementById('enquiry').addEventListener('submit', e => {
