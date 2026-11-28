@@ -68,7 +68,7 @@
   .logo{display:flex;align-items:center;gap:.65rem;font-weight:700;line-height:1.1}
   .logo-mark{width:42px;height:42px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:var(--sun);font-family:"Fraunces",serif;font-size:1.1rem}
   .logo small{display:block;font-weight:500;color:var(--muted);font-size:.75rem}
-  .menu{display:flex;gap:2rem;align-items:center;font-weight:600;font-size:.95rem}
+  .menu{display:flex;gap:2rem;align-items:center;font-weight:600;font-size:.95rem;white-space:nowrap}
   .menu a:not(.btn):hover{color:var(--green)}
   .menu .btn{padding:.65rem 1.2rem}
   .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
@@ -190,13 +190,16 @@
     .svc.feature{grid-row:auto;grid-column:1/-1}
     .steps{grid-template-columns:1fr 1fr}
   }
-  @media (max-width:760px){
-    section{padding:64px 0}
+  @media (max-width:900px){
     .menu{position:fixed;inset:72px 0 auto 0;background:var(--cream);flex-direction:column;align-items:stretch;gap:0;padding:1rem 4%;border-bottom:1px solid var(--line);transform:translateY(-130%);visibility:hidden;transition:transform .25s ease,visibility .25s;z-index:-1}
     .menu.open{transform:none;visibility:visible}
     .menu a{padding:.9rem 0;border-bottom:1px solid var(--line)}
     .menu .btn{margin-top:1rem;border-bottom:0}
     .burger{display:block}
+  }
+  @media (max-width:760px){
+    section{padding:64px 0}
+    
     .topbar .hide-sm{display:none}
     .grid,.reviews .grid,.steps,.why-list,.row{grid-template-columns:1fr}
     .f1{left:8px;bottom:14px}.f2{right:8px;top:14px}
